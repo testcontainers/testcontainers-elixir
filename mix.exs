@@ -57,7 +57,7 @@ defmodule TestcontainersElixir.MixProject do
       {:ex_doc, "~> 0.30", only: :dev, runtime: false},
       {:tesla, "~> 1.7"},
       {:jason, "~> 1.4"},
-      {:hackney, "~> 4.9"},
+      {:hackney, "~> 4.11"},
       # mysql
       {:myxql, "~> 0.4", only: [:dev, :test]},
       # postgres
