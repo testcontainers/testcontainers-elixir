@@ -19,7 +19,7 @@ defmodule Testcontainers.FlociContainer do
   import Testcontainers.Container, only: [is_valid_image: 1]
 
   @default_image "floci/floci"
-  @default_tag "1.7.0"
+  @default_tag "2.7.0"
   @default_image_with_tag "#{@default_image}:#{@default_tag}"
   @default_region "us-east-1"
   @default_availability_zone "us-east-1a"

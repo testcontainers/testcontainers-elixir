@@ -14,7 +14,7 @@ defmodule Testcontainers.Container.FlociContainerTest do
     test "returns the default Floci configuration" do
       config = FlociContainer.new()
 
-      assert config.image == "floci/floci:1.7.0"
+      assert config.image == "floci/floci:2.7.0"
       assert config.region == "us-east-1"
       assert config.availability_zone == "us-east-1a"
       assert config.account_id == "000000000000"
