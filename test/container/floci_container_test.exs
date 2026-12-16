@@ -6,6 +6,7 @@ defmodule Testcontainers.Container.FlociContainerTest do
 
   alias Testcontainers.ContainerBuilder
   alias Testcontainers.FlociContainer
+  alias Testcontainers.HttpWaitStrategy
   alias Testcontainers.LogWaitStrategy
 
   @floci_container FlociContainer.new()
@@ -204,6 +205,12 @@ defmodule Testcontainers.Container.FlociContainerTest do
       assert [
                %LogWaitStrategy{
                  log_regex: log_regex,
+                 timeout: 30_000
+               },
+               %HttpWaitStrategy{
+                 endpoint: "/_floci/init",
+                 port: 4566,
+                 status_code: 200,
                  timeout: 30_000
                }
              ] = container.wait_strategies
