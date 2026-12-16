@@ -200,10 +200,9 @@ defmodule Testcontainers.FlociContainer do
       end)
       |> with_check_image(config.check_image)
       |> with_reuse(config.reuse)
-      |> with_waiting_strategies([
-        # Floci exposes its init endpoint before ready hooks have completed. The
-        # readiness log is emitted only after all configured ready hooks finish.
-        LogWaitStrategy.new(~r/.*Ready\..*/, config.wait_timeout),
+      # with_waiting_strategy/2 prepends, and strategies run in list order, so
+      # the log wait added last runs first.
+      |> with_waiting_strategy(
         # Without init hooks, Floci logs "Ready." from its startup handler, which
         # can be just before its HTTP listener accepts connections. Wait until
         # the edge port answers too, so the first request does not hit a closed
@@ -212,7 +211,12 @@ defmodule Testcontainers.FlociContainer do
           status_code: 200,
           timeout: config.wait_timeout
         )
-      ])
+      )
+      |> with_waiting_strategy(
+        # Floci exposes its init endpoint before ready hooks have completed. The
+        # readiness log is emitted only after all configured ready hooks finish.
+        LogWaitStrategy.new(~r/.*Ready\..*/, config.wait_timeout)
+      )
       |> valid_image!()
     end
 
